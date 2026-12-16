@@ -29,7 +29,7 @@ function addLeaves() {
 let soundOn = localStorage.getItem('ciq_sound') !== 'off';
 let audioCtx = null;
 let bgTimer = null;
-let bgStep = 0;
+let noteIndex = 0;
 
 function getAudio() {
   if (!audioCtx) {
@@ -41,6 +41,7 @@ function getAudio() {
   return audioCtx;
 }
 
+// Son court pour les interactions (clics, succès)
 function tone(freq = 620, duration = 0.09, type = 'sine') {
   if (!soundOn) return;
   try {
@@ -58,36 +59,67 @@ function tone(freq = 620, duration = 0.09, type = 'sine') {
   } catch (e) {}
 }
 
-const christmasNotes = [659, 784, 880, 784, 659, 587, 523, 587, 659, 784, 659, 587, 523, 587, 659, 523];
+// Mélodie "Vive le vent" (Jingle Bells) en mode boîte à musique
+const melody = [
+  {f: 659.25, d: 0.4}, {f: 659.25, d: 0.4}, {f: 659.25, d: 0.8}, // E E E
+  {f: 659.25, d: 0.4}, {f: 659.25, d: 0.4}, {f: 659.25, d: 0.8}, // E E E
+  {f: 659.25, d: 0.4}, {f: 783.99, d: 0.4}, {f: 523.25, d: 0.4}, {f: 587.33, d: 0.4}, {f: 659.25, d: 1.0}, // E G C D E
+  {f: 698.46, d: 0.4}, {f: 698.46, d: 0.4}, {f: 698.46, d: 0.4}, {f: 698.46, d: 0.8}, // F F F F
+  {f: 698.46, d: 0.4}, {f: 659.25, d: 0.4}, {f: 659.25, d: 0.4}, {f: 659.25, d: 0.4}, {f: 659.25, d: 0.8}, // F E E E E
+  {f: 587.33, d: 0.4}, {f: 587.33, d: 0.4}, {f: 659.25, d: 0.4}, {f: 587.33, d: 0.4}, {f: 783.99, d: 1.2}  // D D E D G
+];
 
-function playBackgroundNote() {
+function playMusicBoxNote() {
   if (!soundOn) {
     bgTimer = null;
     return;
   }
   try {
     const ctx = getAudio();
-    const freq = christmasNotes[bgStep % christmasNotes.length];
-    const o = ctx.createOscillator();
-    const g = ctx.createGain();
-    o.type = 'sine';
-    o.frequency.setValueAtTime(freq, ctx.currentTime);
-    g.gain.setValueAtTime(0.0001, ctx.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.05);
-    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.5);
-    o.connect(g);
-    g.connect(ctx.destination);
-    o.start();
-    o.stop(ctx.currentTime + 0.55);
-  } catch (e) {}
-  bgStep++;
-  bgTimer = setTimeout(playBackgroundNote, 520);
+    const note = melody[noteIndex % melody.length];
+    const time = ctx.currentTime;
+    const duration = note.d * 0.35; // Tempo
+
+    // Oscillateur principal (Sine pour un son pur de boîte à musique)
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = note.f;
+
+    // Harmonique légère pour plus de réalisme (octave au-dessus, très doux)
+    const osc2 = ctx.createOscillator();
+    const gain2 = ctx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.value = note.f * 2;
+    gain2.gain.value = 0.03;
+
+    // Enveloppe sonore (Attaque rapide, décroissance douce)
+    gain.gain.setValueAtTime(0, time);
+    gain.gain.linearRampToValueAtTime(0.15, time + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, time + duration);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    
+    osc2.connect(gain2);
+    gain2.connect(ctx.destination);
+
+    osc.start(time);
+    osc.stop(time + duration + 0.1);
+    osc2.start(time);
+    osc2.stop(time + duration + 0.1);
+
+    noteIndex++;
+    bgTimer = setTimeout(playMusicBoxNote, duration * 1000 + 50);
+  } catch (e) {
+    console.error("Audio error", e);
+  }
 }
 
 function startBackgroundMusic() {
   if (!soundOn || bgTimer !== null) return;
-  bgStep = 0;
-  playBackgroundNote();
+  noteIndex = 0;
+  playMusicBoxNote();
 }
 
 function stopBackgroundMusic() {
@@ -104,7 +136,7 @@ function setupSound() {
   draw();
   
   b.addEventListener('click', () => {
-    getAudio();
+    getAudio(); // Force l'initialisation au clic
     if (!soundOn) {
       soundOn = true;
       localStorage.setItem('ciq_sound', 'on');
@@ -118,6 +150,7 @@ function setupSound() {
     }
   });
 
+  // Démarrage automatique au premier clic n'importe où sur la page (contournement de l'autoplay)
   const startOnInteraction = () => {
     if (soundOn && bgTimer === null) {
       getAudio();
@@ -141,8 +174,10 @@ function unlockNext() {
   if (box) box.classList.add('show');
   const next = $('#nextBtn');
   if (next) next.hidden = false;
+  // Petit jingle de victoire
   tone(784, 0.15);
   setTimeout(() => tone(988, 0.22), 130);
+  setTimeout(() => tone(1046, 0.3), 260);
 }
 
 function setupCommon() {
