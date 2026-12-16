@@ -1,0 +1,11 @@
+{
+  "name": "Christmas Island Quest",
+  "short_name": "Island Quest",
+  "description": "A tropical Christmas adventure on Réunion Island.",
+  "lang": "en",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff8e9",
+  "theme_color": "#fff8e9"
+}
