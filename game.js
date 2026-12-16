@@ -22,23 +22,23 @@ function getAudio(){
 }
 function tone(freq=620,duration=.09,type='sine'){
  if(!soundOn)return;
- try{const ctx=getAudio(),o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.035,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration);}catch(e){}
+ try{const ctx=getAudio(),o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.045,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration);}catch(e){}
 }
-// Petite mélodie originale de clochettes, douce et discrète.
+// Mélodie originale de Noël, jouée doucement en boucle.
 const christmasNotes=[659,784,880,784,659,587,523,587,659,784,659,587,523,587,659,523];
 function playBackgroundNote(){
- if(!soundOn)return;
+ if(!soundOn){bgTimer=null;return;}
  try{
   const ctx=getAudio(),freq=christmasNotes[bgStep%christmasNotes.length];
   const o=ctx.createOscillator(),g=ctx.createGain();
   o.type='sine';o.frequency.setValueAtTime(freq,ctx.currentTime);
   g.gain.setValueAtTime(.0001,ctx.currentTime);
-  g.gain.exponentialRampToValueAtTime(.012,ctx.currentTime+.035);
-  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.38);
-  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.4);
+  g.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.04);
+  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.48);
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.5);
  }catch(e){}
  bgStep++;
- bgTimer=setTimeout(playBackgroundNote,430);
+ bgTimer=setTimeout(playBackgroundNote,520);
 }
 function startBackgroundMusic(){
  if(!soundOn||bgTimer!==null)return;
@@ -49,12 +49,20 @@ function stopBackgroundMusic(){
 }
 function setupSound(){
  const b=$('#soundToggle'); if(!b)return;
- const draw=()=>b.textContent=soundOn?'♫ MUSIC ON':'♫ MUSIC OFF';draw();
+ const draw=()=>b.textContent=soundOn?'♫ MUSIC ON':'♫ MUSIC OFF';
+ draw();
  b.addEventListener('click',()=>{
-  soundOn=!soundOn;localStorage.setItem('ciq_sound',soundOn?'on':'off');draw();
-  if(soundOn)startBackgroundMusic();else stopBackgroundMusic();
+  if(!soundOn){
+   soundOn=true;localStorage.setItem('ciq_sound','on');draw();startBackgroundMusic();
+  }else if(bgTimer===null){
+   startBackgroundMusic();
+  }else{
+   soundOn=false;localStorage.setItem('ciq_sound','off');stopBackgroundMusic();draw();
+  }
  });
- document.addEventListener('pointerdown',()=>{if(soundOn)startBackgroundMusic();},{once:true});
+ document.addEventListener('pointerdown',()=>{
+  if(soundOn&&bgTimer===null)startBackgroundMusic();
+ },{once:true});
 }
 function unlockNext(){
  const n=Number(page); if(n>getDone())setDone(n);
