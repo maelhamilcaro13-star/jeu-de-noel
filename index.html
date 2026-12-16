@@ -1,19 +1,89 @@
-<!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8e9"><link rel="manifest" href="manifest.webmanifest"><title>Home | Christmas Island Quest</title><link rel="stylesheet" href="assets/style.css"></head>
-<body data-page="home" style="--accent:#c93636">
-<div class="shell">
-<header class="topbar"><div class="brand">🌴 CHRISTMAS ISLAND QUEST</div><button class="sound" id="soundToggle" aria-label="Activer ou couper le son">♫ SOUND ON</button></header>
 
-<main class="panel">
- <div class="intro-grid">
-  <section><div class="eyebrow">A festive island adventure</div><h1>Christmas<br><span style="color:#c93636">Island Quest</span></h1>
-   <p class="lead">A little island, five festive challenges, and one special surprise. Are you ready to explore a tropical Christmas?</p>
-   <div class="mini-stats"><span class="pill">🎯 5 challenges</span><span class="pill">🌺 Réunion spirit</span><span class="pill">✨ 1 surprise</span></div>
-   <button class="btn" id="startBtn">START THE QUEST <span>➜</span></button>
-  </section>
-  <div class="island-art" aria-label="Illustration d'une île tropicale de Noël"><span class="sun"></span><span class="palm">🌴</span><span class="gift">🎁</span><span class="ornament">🔴</span><span class="decor" style="top:15%;left:12%">✨</span><span class="decor" style="top:35%;right:12%">⭐</span></div>
- </div>
- <div class="instructions"><b>YOUR MISSION</b><br>Explore five different challenges, collect every success, and unlock the Christmas surprise at the end!</div>
-</main>
-<footer class="footer">A tropical Christmas adventure • Réunion Island edition</footer>
-</div><script src="assets/game.js"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");</script></body></html>
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8e9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Home | Christmas Island Quest</title>
+
+  <!-- Feuille de style -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body data-page="home" style="--accent:#c93636">
+
+  <div class="shell">
+
+    <header class="topbar">
+      <div class="brand">🌴 CHRISTMAS ISLAND QUEST</div>
+      <button class="sound" id="soundToggle" aria-label="Activer ou couper le son">
+        ♫ SOUND ON
+      </button>
+    </header>
+
+    <main class="panel">
+
+      <div class="intro-grid">
+
+        <section>
+          <div class="eyebrow">A festive island adventure</div>
+
+          <h1>
+            Christmas<br>
+            <span style="color:#c93636">Island Quest</span>
+          </h1>
+
+          <p class="lead">
+            A little island, five festive challenges, and one special surprise.
+            Are you ready to explore a tropical Christmas?
+          </p>
+
+          <div class="mini-stats">
+            <span class="pill">🎯 5 challenges</span>
+            <span class="pill">🌺 Réunion spirit</span>
+            <span class="pill">✨ 1 surprise</span>
+          </div>
+
+          <button class="btn" id="startBtn">
+            START THE QUEST <span>➜</span>
+          </button>
+        </section>
+
+        <div class="island-art" aria-label="Illustration d'une île tropicale de Noël">
+          <span class="sun"></span>
+          <span class="palm">🌴</span>
+          <span class="gift">🎁</span>
+          <span class="ornament">🔴</span>
+          <span class="decor" style="top:15%;left:12%">✨</span>
+          <span class="decor" style="top:35%;right:12%">⭐</span>
+        </div>
+
+      </div>
+
+      <div class="instructions">
+        <b>YOUR MISSION</b><br>
+        Explore five different challenges, collect every success,
+        and unlock the Christmas surprise at the end!
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      A tropical Christmas adventure • Réunion Island edition
+    </footer>
+
+  </div>
+
+  <!-- JavaScript -->
+  <script src="game.js"></script>
+
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("sw.js");
+    }
+  </script>
+
+</body>
+</html>
