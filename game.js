@@ -14,17 +14,47 @@ function progress(){
 function addLeaves(){
   for(let i=0;i<9;i++){const e=document.createElement('span');e.className='falling';e.textContent='🍂';e.style.left=(Math.random()*100)+'%';e.style.animationDuration=(9+Math.random()*10)+'s';e.style.animationDelay=(-Math.random()*15)+'s';e.style.fontSize=(13+Math.random()*13)+'px';document.body.append(e);}
 }
-let soundOn=localStorage.getItem('ciq_sound')!=='off', audioCtx=null;
+let soundOn=localStorage.getItem('ciq_sound')!=='off', audioCtx=null, bgTimer=null, bgStep=0;
+function getAudio(){
+ audioCtx ||= new (window.AudioContext||window.webkitAudioContext)();
+ if(audioCtx.state==='suspended') audioCtx.resume();
+ return audioCtx;
+}
 function tone(freq=620,duration=.09,type='sine'){
  if(!soundOn)return;
- try{audioCtx ||= new (window.AudioContext||window.webkitAudioContext)(); if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.035,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration);}catch(e){}
+ try{const ctx=getAudio(),o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.035,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+duration);}catch(e){}
 }
-function music(){if(!soundOn)return;[523,659,784,659].forEach((f,i)=>setTimeout(()=>tone(f,.18,'triangle'),i*180));}
+// Petite mélodie originale de clochettes, douce et discrète.
+const christmasNotes=[659,784,880,784,659,587,523,587,659,784,659,587,523,587,659,523];
+function playBackgroundNote(){
+ if(!soundOn)return;
+ try{
+  const ctx=getAudio(),freq=christmasNotes[bgStep%christmasNotes.length];
+  const o=ctx.createOscillator(),g=ctx.createGain();
+  o.type='sine';o.frequency.setValueAtTime(freq,ctx.currentTime);
+  g.gain.setValueAtTime(.0001,ctx.currentTime);
+  g.gain.exponentialRampToValueAtTime(.012,ctx.currentTime+.035);
+  g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.38);
+  o.connect(g);g.connect(ctx.destination);o.start();o.stop(ctx.currentTime+.4);
+ }catch(e){}
+ bgStep++;
+ bgTimer=setTimeout(playBackgroundNote,430);
+}
+function startBackgroundMusic(){
+ if(!soundOn||bgTimer!==null)return;
+ bgStep=0;playBackgroundNote();
+}
+function stopBackgroundMusic(){
+ if(bgTimer!==null){clearTimeout(bgTimer);bgTimer=null;}
+}
 function setupSound(){
  const b=$('#soundToggle'); if(!b)return;
- const draw=()=>b.textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';draw();
- b.addEventListener('click',()=>{soundOn=!soundOn;localStorage.setItem('ciq_sound',soundOn?'on':'off');draw();if(soundOn)music();});
- document.addEventListener('pointerdown',()=>{if(soundOn)music();},{once:true});
+ const draw=()=>b.textContent=soundOn?'♫ MUSIC ON':'♫ MUSIC OFF';draw();
+ b.addEventListener('click',()=>{
+  soundOn=!soundOn;localStorage.setItem('ciq_sound',soundOn?'on':'off');draw();
+  if(soundOn)startBackgroundMusic();else stopBackgroundMusic();
+ });
+ document.addEventListener('pointerdown',()=>{if(soundOn)startBackgroundMusic();},{once:true});
 }
 function unlockNext(){
  const n=Number(page); if(n>getDone())setDone(n);
