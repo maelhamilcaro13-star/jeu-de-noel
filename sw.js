@@ -1,4 +1,4 @@
-const CACHE_NAME = "christmas-island-quest-v2";
+const CACHE_NAME = "christmas-island-quest-v3";
 const APP_FILES = [
   "./",
   "./index.html",
