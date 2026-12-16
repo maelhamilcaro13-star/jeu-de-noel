@@ -61,7 +61,7 @@ function animals(){
 function hiddenObject(){
  const scene=$('#hiddenScene'), target=$('#hiddenTarget');
  // The target is a tiny golden bell tucked near the lower-right present cluster.
- target.style.left='78%';target.style.top='69%';
+ target.style.left='24%';target.style.top='59%';target.style.width='48px';target.style.height='48px';
  target.addEventListener('click',()=>{feedback('Trouvé ! La petite clochette était bien cachée.',true);target.style.background='#ffffff88';target.textContent='🔔';unlockNext();});
 }
 function symbols(){
