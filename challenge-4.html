@@ -1,18 +1,59 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fff8e9"><link rel="manifest" href="manifest.webmanifest"><title>Challenge 4: L'objet caché | Christmas Island Quest</title><link rel="stylesheet" href="style.css?v=4"></head>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fff8e9">
+  <link rel="manifest" href="manifest.webmanifest">
+  <title>Challenge 4: L'objet caché | Christmas Island Quest</title>
+  <link rel="stylesheet" href="./style.css?v=5">
+</head>
 <body data-page="4" style="--accent:#397fa5">
 <div class="shell">
-<header class="topbar"><div class="brand">🌴 CHRISTMAS ISLAND QUEST</div><button class="sound" id="soundToggle" aria-label="Activer ou couper le son">♫ SOUND ON</button></header>
-
-<main class="panel" id="gameContent">
- <div class="challenge-head"><div><div class="eyebrow">Tropical Christmas • Challenge 4</div><h2>L'objet caché</h2></div><div class="challenge-number">04</div></div>
- <div class="progress-wrap"><div class="progress-meta"><span id="progressLabel">DÉFI 4 / 5</span><span id="progressCount">0 / 5 réussis</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
- <p class="lead">Retrouve la petite clochette dorée dans la scène.</p><div class="instructions">Explore l'illustration et clique sur la petite clochette dorée cachée près des cadeaux.</div>
- <section class="game-area"><div class="scene" id="hiddenScene"><span class="scene-sun">☀️</span><span class="scene-palm">🌴</span><span style="position:absolute;left:30%;top:18%;font-size:2.5rem">🎄</span><span style="position:absolute;left:52%;top:42%;font-size:2rem">🎅</span><span style="position:absolute;left:12%;bottom:14%;font-size:2.3rem">🎁</span><span style="position:absolute;left:43%;bottom:10%;font-size:2.5rem">🧸</span><span class="scene-gifts">🎁🎁</span><span style="position:absolute;right:32%;top:23%;font-size:1.5rem">⭐</span><span style="position:absolute;left:66%;top:54%;font-size:1.6rem">🔴</span><span style="position:absolute;left:25%;top:62%;font-size:1.7rem">🔔</span><span style="position:absolute;right:17%;top:42%;font-size:1.6rem">🎀</span><span style="position:absolute;left:48%;top:8%;font-size:1.3rem">✨</span><span class="scene-label">Une scène tropicale pleine de détails...</span><button id="hiddenTarget" class="hidden-target" aria-label="Objet caché"></button></div></section>
- <div class="feedback" id="feedback" aria-live="polite"></div>
- <div class="hint" id="hintBox">La clochette se trouve dans la partie basse, près d'un groupe de cadeaux.</div>
- <div class="success" id="successBox">🎉 Défi réussi ! Tu peux passer à la suite.</div>
- <div class="actions"><button class="hint-btn" id="hintBtn">💡 HINT</button><a class="btn secondary" id="nextBtn" data-href="challenge-5.html" href="challenge-5.html" hidden>NEXT CHALLENGE ➜</a></div>
-</main>
-<footer class="footer">A tropical Christmas adventure • Réunion Island edition</footer>
-</div><script src="game.js?v=4"></script><script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js");</script></body></html>
+  <header class="topbar">
+    <div class="brand">🌴 CHRISTMAS ISLAND QUEST</div>
+    <button class="sound" id="soundToggle" aria-label="Activer ou couper le son">♫ SOUND ON</button>
+  </header>
+  <main class="panel" id="gameContent">
+    <div class="challenge-head">
+      <div><div class="eyebrow">Tropical Christmas • Challenge 4</div><h2>L'objet caché</h2></div>
+      <div class="challenge-number">04</div>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta"><span id="progressLabel">DÉFI 4 / 5</span><span id="progressCount">0 / 5 réussis</span></div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+    <p class="lead">Retrouve la petite clochette dorée dans la scène.</p>
+    <div class="instructions">Explore l'illustration et clique sur la petite clochette dorée cachée près des cadeaux.</div>
+    <section class="game-area">
+      <div class="scene" id="hiddenScene">
+        <span class="scene-sun">☀️</span>
+        <span class="scene-palm">🌴</span>
+        <span style="position:absolute;left:30%;top:18%;font-size:2.5rem">🎄</span>
+        <span style="position:absolute;left:52%;top:42%;font-size:2rem">🎅</span>
+        <span style="position:absolute;left:12%;bottom:14%;font-size:2.3rem">🎁</span>
+        <span style="position:absolute;left:43%;bottom:10%;font-size:2.5rem">🧸</span>
+        <span class="scene-gifts">🎁🎁</span>
+        <span style="position:absolute;right:32%;top:23%;font-size:1.5rem">⭐</span>
+        <span style="position:absolute;left:66%;top:54%;font-size:1.6rem">🔴</span>
+        <span style="position:absolute;left:25%;top:62%;font-size:1.7rem">🔔</span>
+        <span style="position:absolute;right:17%;top:42%;font-size:1.6rem">🎀</span>
+        <span style="position:absolute;left:48%;top:8%;font-size:1.3rem">✨</span>
+        <span class="scene-label">Une scène tropicale pleine de détails...</span>
+        <button id="hiddenTarget" class="hidden-target" aria-label="Objet caché"></button>
+      </div>
+    </section>
+    <div class="feedback" id="feedback" aria-live="polite"></div>
+    <div class="hint" id="hintBox">La clochette se trouve dans la partie basse, près d'un groupe de cadeaux.</div>
+    <div class="success" id="successBox">🎉 Défi réussi ! Tu peux passer à la suite.</div>
+    <div class="actions">
+      <button class="hint-btn" id="hintBtn">💡 HINT</button>
+      <a class="btn secondary" id="nextBtn" data-href="challenge-5.html" href="challenge-5.html" hidden>NEXT CHALLENGE ➜</a>
+    </div>
+  </main>
+  <footer class="footer">A tropical Christmas adventure • Réunion Island edition</footer>
+</div>
+<script src="./game.js?v=5"></script>
+<script>if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js");</script>
+</body>
+</html>
